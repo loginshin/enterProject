@@ -8,6 +8,7 @@ description = 'Enter application entry point'
 
 dependencies {
 	implementation project(':EnterAuth')
+	implementation project(':EnterConfig')
 	implementation project(':EnterData')
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
