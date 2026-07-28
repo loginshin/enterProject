@@ -31,11 +31,11 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 
 ## Step 1 — 모듈 의존성 이해하기
 
-- [ ] `settings.gradle`에서 `EnterAuth` 등록 확인
-- [ ] `EnterAuth/build.gradle`의 `java-library`, `bootJar=false`, `jar=true` 의미 학습
+- [x] `settings.gradle`에서 `EnterAuth` 등록 확인
+- [x] `EnterAuth/build.gradle`의 `java-library`, `bootJar=false`, `jar=true` 의미 학습
 - [ ] 기존 인증 코드의 import를 보고 필요한 의존성 직접 분류
 - [ ] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
-- [ ] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
+- [x] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
 - [ ] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
 - [ ] `:EnterAuth:compileJava` 실행
 
