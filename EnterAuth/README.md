@@ -34,7 +34,7 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 - [x] `settings.gradle`에서 `EnterAuth` 등록 확인
 - [x] `EnterAuth/build.gradle`의 `java-library`, `bootJar=false`, `jar=true` 의미 학습
 - [x] 기존 인증 코드의 import를 보고 필요한 의존성 직접 분류
-- [ ] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
+- [x] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
 - [x] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
 - [ ] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
 - [ ] `:EnterAuth:compileJava` 실행
@@ -52,6 +52,11 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 
 `AuthController`, HTTP DTO, 공통 응답 타입과 `SecurityConfig`는 실행 애플리케이션의 HTTP 계약 및 URL 정책이므로
 `EnterBoot`에 두며 `EnterAuth`의 의존성 분류에서는 제외한다.
+
+`api`는 의존 라이브러리의 타입이 `EnterAuth`의 공개 API에 노출되어 소비 모듈도 직접 알아야 할 때 사용한다.
+`implementation`은 `EnterAuth` 내부 구현에만 필요한 의존성을 소비 모듈의 컴파일 클래스패스에서 숨긴다.
+현재 외부 라이브러리 타입은 인증 모듈의 공개 계약으로 노출하지 않으므로 필요한 의존성을 모두 `implementation`으로 추가한다.
+Lombok은 컴파일 시 코드 생성에만 사용하므로 `compileOnly`와 `annotationProcessor`로 선언한다.
 
 ## Step 2 — 인증 Domain과 Application 이동하기
 
