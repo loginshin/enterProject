@@ -33,11 +33,25 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 
 - [x] `settings.gradle`에서 `EnterAuth` 등록 확인
 - [x] `EnterAuth/build.gradle`의 `java-library`, `bootJar=false`, `jar=true` 의미 학습
-- [ ] 기존 인증 코드의 import를 보고 필요한 의존성 직접 분류
+- [x] 기존 인증 코드의 import를 보고 필요한 의존성 직접 분류
 - [ ] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
 - [x] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
 - [ ] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
 - [ ] `:EnterAuth:compileJava` 실행
+
+### 인증 코드 import 분류 결과
+
+| import 종류 | 필요한 의존성 | 사용 코드 |
+|---|---|---|
+| `org.springframework.security.*` | `spring-boot-starter-security` | 인증 서비스, JWT 필터, 비밀번호 어댑터 |
+| `org.springframework.data.jpa.*`, `jakarta.persistence.*` | `spring-boot-starter-data-jpa` | 인증 사용자 Entity와 Repository |
+| `com.fasterxml.jackson.*` | `jackson-databind` | JWT payload 직렬화/역직렬화 |
+| `lombok.*` | Lombok compile/annotation processor | Domain, Service, Adapter, Entity |
+| `BaseEntity`, `SnowflakeIdGenerator` | `project(':EnterData')` | 인증 Entity와 ID 생성 |
+| `java.*`, `javax.crypto.*` | JDK 제공, 추가 의존성 없음 | JWT 서명과 기본 자료형 |
+
+`AuthController`, HTTP DTO, 공통 응답 타입과 `SecurityConfig`는 실행 애플리케이션의 HTTP 계약 및 URL 정책이므로
+`EnterBoot`에 두며 `EnterAuth`의 의존성 분류에서는 제외한다.
 
 ## Step 2 — 인증 Domain과 Application 이동하기
 
