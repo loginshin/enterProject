@@ -36,7 +36,7 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 - [x] 기존 인증 코드의 import를 보고 필요한 의존성 직접 분류
 - [x] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
 - [x] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
-- [ ] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
+- [x] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
 - [ ] `:EnterAuth:compileJava` 실행
 
 ### 인증 코드 import 분류 결과
@@ -59,6 +59,7 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 Lombok은 컴파일 시 코드 생성에만 사용하므로 `compileOnly`와 `annotationProcessor`로 선언한다.
 
 `EnterBoot/build.gradle`에는 `implementation project(':EnterAuth')`가 선언되어 있어 실행 진입점이 인증 모듈을 조립한다.
+반대로 `EnterAuth`의 빌드 설정과 소스에는 `EnterBoot` 프로젝트 또는 패키지 참조가 없다.
 
 ## Step 2 — 인증 Domain과 Application 이동하기
 
