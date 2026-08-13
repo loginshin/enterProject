@@ -58,6 +58,8 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 현재 외부 라이브러리 타입은 인증 모듈의 공개 계약으로 노출하지 않으므로 필요한 의존성을 모두 `implementation`으로 추가한다.
 Lombok은 컴파일 시 코드 생성에만 사용하므로 `compileOnly`와 `annotationProcessor`로 선언한다.
 
+`EnterBoot/build.gradle`에는 `implementation project(':EnterAuth')`가 선언되어 있어 실행 진입점이 인증 모듈을 조립한다.
+
 ## Step 2 — 인증 Domain과 Application 이동하기
 
 - [ ] `User`, `AuthType`, 인증 예외 이동
