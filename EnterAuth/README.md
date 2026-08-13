@@ -37,7 +37,7 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 - [x] `api`와 `implementation`의 차이를 확인하고 필요한 의존성만 추가
 - [x] `EnterBoot`가 `EnterAuth`를 의존하도록 연결
 - [x] `EnterAuth`가 `EnterBoot`를 참조하지 않는지 확인
-- [ ] `:EnterAuth:compileJava` 실행
+- [x] `:EnterAuth:compileJava` 실행
 
 ### 인증 코드 import 분류 결과
 
