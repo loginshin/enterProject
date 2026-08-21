@@ -2,16 +2,15 @@
 
 이 문서는 Enter 프로젝트의 기존 인증 코드를 공부하면서 한 단계씩 `EnterAuth`로 분리하기 위한 작업 목록이다.
 
-현재 `EnterAuth`에는 구현 코드를 두지 않는다. 기존 인증 코드는 `EnterData`에 그대로 남겨 참고하고,
-각 단계의 책임과 참조 관계를 이해한 뒤 필요한 파일만 이동한다.
+인증 코드를 단계별로 `EnterAuth`로 이동하며, 각 단계에서 책임과 참조 관계를 확인한다.
 
 ## 현재 상태
 
 - [x] 기존 인증 코드와 참조 관계 조사
 - [x] 빈 `EnterAuth` 라이브러리 모듈 생성 및 `settings.gradle` 등록
-- [ ] `EnterBoot -> EnterAuth -> EnterData` 의존 방향 연결
-- [ ] 인증 구현 코드 이동
-- [ ] 인증 테스트 이동 및 보강
+- [x] `EnterBoot`가 `EnterAuth`, `EnterData`를 조립하도록 연결
+- [x] 인증 Domain과 Application 코드 이동
+- [x] 인증 Service 단위 테스트 작성
 
 ## 기존 코드 위치와 목표 경계
 
@@ -47,7 +46,8 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 | `org.springframework.data.jpa.*`, `jakarta.persistence.*` | `spring-boot-starter-data-jpa` | 인증 사용자 Entity와 Repository |
 | `com.fasterxml.jackson.*` | `jackson-databind` | JWT payload 직렬화/역직렬화 |
 | `lombok.*` | Lombok compile/annotation processor | Domain, Service, Adapter, Entity |
-| `BaseEntity`, `SnowflakeIdGenerator` | `project(':EnterData')` | 인증 Entity와 ID 생성 |
+| `BaseEntity` | Persistence 이동 단계에서 경계 결정 | 인증 Entity의 공통 필드 |
+| `SnowflakeIdGenerator` | `IdGeneratorPort`로 추상화 | 구현체는 EnterData에 두고 Auth는 포트만 참조 |
 | `java.*`, `javax.crypto.*` | JDK 제공, 추가 의존성 없음 | JWT 서명과 기본 자료형 |
 
 `AuthController`, HTTP DTO, 공통 응답 타입과 `SecurityConfig`는 실행 애플리케이션의 HTTP 계약 및 URL 정책이므로
@@ -58,18 +58,21 @@ Bearer 인증 필터다. Refresh Token, 로그아웃, OAuth2, 인증 쿠키, 이
 현재 외부 라이브러리 타입은 인증 모듈의 공개 계약으로 노출하지 않으므로 필요한 의존성을 모두 `implementation`으로 추가한다.
 Lombok은 컴파일 시 코드 생성에만 사용하므로 `compileOnly`와 `annotationProcessor`로 선언한다.
 
+Step 2에서 `AuthService`의 Snowflake 구현체 직접 참조를 `IdGeneratorPort`로 바꿨다. 따라서 `EnterAuth`는
+`EnterData`를 의존하지 않고, `EnterData`의 어댑터가 `EnterAuth`의 출력 포트를 구현한다.
+
 `EnterBoot/build.gradle`에는 `implementation project(':EnterAuth')`가 선언되어 있어 실행 진입점이 인증 모듈을 조립한다.
 반대로 `EnterAuth`의 빌드 설정과 소스에는 `EnterBoot` 프로젝트 또는 패키지 참조가 없다.
 
 ## Step 2 — 인증 Domain과 Application 이동하기
 
-- [ ] `User`, `AuthType`, 인증 예외 이동
-- [ ] `LoginCommand`, `SignUpCommand`, `TokenResult` 이동
-- [ ] `LoginUseCase`, `SignUpUseCase` 이동
-- [ ] Gateway를 `port.in`과 `port.out` 책임으로 분류
-- [ ] `AuthService`가 Port에만 의존하는지 확인하고 이동
-- [ ] 중복 이메일 오류의 범용 `IllegalArgumentException`을 전용 인증 예외로 정리
-- [ ] Service 단위 테스트 작성
+- [x] `User`, `AuthType`, 인증 예외 이동
+- [x] `LoginCommand`, `SignUpCommand`, `TokenResult` 이동
+- [x] `LoginUseCase`, `SignUpUseCase` 이동
+- [x] Gateway를 `port.in`과 `port.out` 책임으로 분류
+- [x] `AuthService`가 Port에만 의존하는지 확인하고 이동
+- [x] 중복 이메일 오류의 범용 `IllegalArgumentException`을 전용 인증 예외로 정리
+- [x] Service 단위 테스트 작성
 
 ## Step 3 — 인증 Persistence 이동하기
 

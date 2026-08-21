@@ -1,5 +1,6 @@
 package com.enterProject.enterProject.common.utill;
 
+import com.enterProject.enterProject.auth.application.port.out.IdGeneratorPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -9,10 +10,11 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class SnowflakeIdGenerator {
+public class SnowflakeIdGenerator implements IdGeneratorPort {
 
     private final Snowflake snowflake = new Snowflake(1L, 1L);
 
+    @Override
     public long nextId() {
         return snowflake.nextId();
     }

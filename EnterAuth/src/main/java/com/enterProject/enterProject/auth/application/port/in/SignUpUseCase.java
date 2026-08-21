@@ -1,4 +1,4 @@
-package com.enterProject.enterProject.auth.application.usecase;
+package com.enterProject.enterProject.auth.application.port.in;
 
 import com.enterProject.enterProject.auth.application.command.SignUpCommand;
 

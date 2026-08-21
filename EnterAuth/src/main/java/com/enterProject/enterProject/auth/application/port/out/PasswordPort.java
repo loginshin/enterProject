@@ -1,4 +1,4 @@
-package com.enterProject.enterProject.auth.application.gateway;
+package com.enterProject.enterProject.auth.application.port.out;
 
 public interface PasswordPort {
     String encode(String rawPassword);

@@ -1,4 +1,4 @@
-package com.enterProject.enterProject.auth.application.gateway;
+package com.enterProject.enterProject.auth.application.port.out;
 
 import com.enterProject.enterProject.auth.domain.User;
 
