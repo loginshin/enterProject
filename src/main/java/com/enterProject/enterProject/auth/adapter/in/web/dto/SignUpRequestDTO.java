@@ -8,14 +8,13 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 public class SignUpRequestDTO {
-    // TODO : i18n Message 사용하도록 구현
-    @NotBlank(message = "이메일을 입력해주세요.")
-    @Email(message = "올바른 이메일 형식이 아닙니다.")
+    @NotBlank(message = "{validation.auth.email.required}")
+    @Email(message = "{validation.auth.email.invalid}")
     private String email;
 
-    @NotBlank(message = "비밀번호를 입력해주세요.")
+    @NotBlank(message = "{validation.auth.password.required}")
     private String password;
 
-    @NotBlank(message = "이름을 입력해주세요.")
+    @NotBlank(message = "{validation.auth.name.required}")
     private String name;
 }
